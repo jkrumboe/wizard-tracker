@@ -277,7 +277,12 @@ const GameEditor = () => {
   );
   const roundsChanged = isWizard && JSON.stringify(rounds) !== JSON.stringify(originalRounds);
   const pointsChanged = !isWizard && JSON.stringify(points) !== JSON.stringify(originalPoints);
-  const nameChanged = !isWizard && tableName.trim() !== (data?.game?.name || '');
+  // A game type that disagrees with the name (left behind by an older rename)
+  // also counts, so saving the name brings the two back in line
+  const nameChanged = !isWizard && (
+    tableName.trim() !== (data?.game?.name || '')
+    || Boolean(data?.game?.gameTypeName && data.game.gameTypeName !== tableName.trim())
+  );
   const invalidName = players.some(player => !player.name.trim());
   const hasChanges = playerChanges.length > 0 || roundsChanged || pointsChanged || nameChanged;
 

@@ -490,6 +490,9 @@ async function editGame({ type, id, edits = {}, admin, recalculateElo = true, cl
 
   if (!isWizard && typeof edits.name === 'string' && edits.name.trim()) {
     topLevel.name = edits.name.trim().slice(0, 100);
+    // Stats, profile cards and ELO group by gameTypeName before name, so a
+    // rename that left it behind would split one game into two game types
+    topLevel.gameTypeName = topLevel.name;
   }
 
   gameData.lastAdminEdit = {
