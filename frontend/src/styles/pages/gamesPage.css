@@ -124,14 +124,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  transition: color 0.15s;
+  border-radius: var(--radius-sm, 6px);
+  box-shadow: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 @media (hover: hover) {
-  .games-search-clear:hover {
+  .games-search-clear:hover:not(:disabled) {
     color: var(--text);
+    background-color: rgba(127, 127, 127, 0.12);
+    transform: none;
   }
+}
+
+.games-search-clear:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
 }
 
 .games-list-header {
